@@ -15,18 +15,19 @@ data. Nothing here is financial advice.
 
 ## Live status (verified)
 
-Last verified check by this tool, 4 Dec 2026 09:58 UTC (dashboard stamp
-"Last updated: 12/04/2026, 9:53:41 AM"):
+Last verified check by this tool, 4 Dec 2026 10:04 UTC (dashboard stamp
+"Last updated: 12/04/2026, 9:59:42 AM"):
 
-- Coverage ratio: **0.75x** (dashboard) / **0.7475x** (recomputed by this tool)
+- Coverage ratio: **0.74x** (dashboard) / **0.7424x** (recomputed by this tool)
 - Circulating fUSD: 5,592,014 (minted 12,000,000 minus 6,407,986 held;
   per the dashboard tooltip, held splits into $6,300,004 in the reserve
   plus $107,982 in the Freedom Swap balance)
-- Public reserves: $4,180,248.61 (1,584,627.98 ZANO x about $2.64)
+- Public reserves: $4,151,730.55 (1,584,629.98 ZANO x about $2.62)
 - Break-even ZANO price (coverage = 1.00x): $3.53
-- Shortfall vs circulating: $1,411,765.39
-- Freedom Swap at the same time: fUSD buy/sell 1.002 / 0.998 vs USD,
-  ZANO $2.60, ZANO swaps disabled
+- Shortfall vs circulating: $1,440,283.45
+- Cross-check at the same time: CoinGecko ZANO $2.59 (-1.15% vs dashboard,
+  within the 2% tolerance); Freedom Swap rates API was unreachable at that
+  moment (HTTP 522) and the tool reported the failure instead of guessing
 - Status: CRITICAL, reserves below circulating fUSD
 
 See [VERIFIKASI.md](VERIFIKASI.md) for the full verification record.
@@ -43,6 +44,7 @@ They show why a history matters: the ratio has fallen steadily.
 | 31 Oct 2026 | 0.95x | freedomdollar.com dashboard (circulating 5.9M, reserves $5,601,070.82) |
 | 4 Dec 2026 (~05:21 UTC) | 0.76x | Independent research from the live dashboard (circulating 5,592,101.82, reserves $4,232,501.27) |
 | 4 Dec 2026 (09:58 UTC) | 0.75x | This tool, live check (see above) |
+| 4 Dec 2026 (10:04 UTC) | 0.74x | This tool, live check (see above) |
 
 The white paper says reserves "far exceed" circulation. The live dashboard
 has shown otherwise at times. This tool records the live figure each time it
@@ -63,7 +65,7 @@ flagged in the output.
 Python 3.8 or newer. Standard library only, no dependencies.
 
 ```sh
-git clone https://github.com/Valkyra54/fusd-watch.git
+git clone https://github.com/Pandaeus54/fusd-watch.git
 cd fusd-watch
 pip install -e . --no-deps
 ```

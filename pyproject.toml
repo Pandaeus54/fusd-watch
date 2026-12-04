@@ -12,8 +12,8 @@ requires-python = ">=3.8"
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/Valkyra54/fusd-watch"
-Source = "https://github.com/Valkyra54/fusd-watch"
+Homepage = "https://github.com/Pandaeus54/fusd-watch"
+Source = "https://github.com/Pandaeus54/fusd-watch"
 
 [project.scripts]
 fusd-watch = "fusd_watch.cli:main"
