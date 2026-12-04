@@ -181,6 +181,32 @@ class TestReport(unittest.TestCase):
         doc = render_report(rows)
         self.assertIn("Not enough snapshots yet", doc)
 
+    def test_report_labels_short_history_honestly(self):
+        # Arrange: two snapshots 4 hours apart, history under 7 days.
+        rows = [
+            make_snapshot(0.76, fetched="2026-12-04T05:21:00Z"),
+            make_snapshot(0.75, fetched="2026-12-04T09:53:21Z"),
+        ]
+        # Act:
+        doc = render_report(rows)
+        # Assert: no "7-day change" claim; honest since-first-snapshot label.
+        self.assertNotIn("7-day change", doc)
+        self.assertIn(
+            "Change since first snapshot: -0.0100 coverage points (since 2026-12-04T05:21:00Z)",
+            doc)
+
+    def test_report_labels_full_week_history(self):
+        # Arrange: snapshots 8 days apart, history spans a full week.
+        rows = [
+            make_snapshot(0.85, fetched="2026-11-26T09:00:00Z"),
+            make_snapshot(0.75, fetched="2026-12-04T09:00:00Z"),
+        ]
+        # Act:
+        doc = render_report(rows)
+        # Assert: genuine 7-day label; no since-first-snapshot label.
+        self.assertIn("7-day change: -0.1000 coverage points (since 2026-11-26T09:00:00Z)", doc)
+        self.assertNotIn("Change since first snapshot", doc)
+
 
 class TestFetchFailure(unittest.TestCase):
     def test_fetch_snapshot_raises_when_all_sources_fail(self):

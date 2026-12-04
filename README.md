@@ -80,7 +80,7 @@ PYTHONPATH=src python3 -m fusd_watch check
 
 ```sh
 fusd-watch check        # fetch live data, print it, save a snapshot
-fusd-watch history      # show stored snapshots and the 7-day change
+fusd-watch history      # show stored snapshots and the coverage change
 fusd-watch alert        # evaluate thresholds (exit 2 on CRITICAL)
 fusd-watch report       # render data/report.html (static, no server)
 fusd-watch cross-check  # compare dashboard ZANO price with CoinGecko and Freedom Swap

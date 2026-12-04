@@ -122,11 +122,14 @@ def print_snapshot(snap):
 
 
 def weekly_change(rows):
-    """Coverage change over the last 7 days from stored snapshots.
+    """Coverage change from stored snapshots.
 
     Returns:
-        A (delta, since_timestamp) tuple, or None if fewer than two
-        snapshots exist.
+        A (delta, since_timestamp, full_week) tuple, or None if fewer
+        than two snapshots exist. full_week is True only when the
+        history spans at least 7 days, so the delta is a genuine
+        7-day change; otherwise it is the change since the first
+        snapshot and callers must label it that way.
     """
     if len(rows) < 2:
         return None
@@ -135,14 +138,16 @@ def weekly_change(rows):
     now = now.replace(tzinfo=datetime.timezone.utc)
     week_ago = now - datetime.timedelta(days=7)
     base = None
+    full_week = False
     for row in rows[:-1]:
         ts = datetime.datetime.strptime(row["fetched_utc"], "%Y-%m-%dT%H:%M:%SZ")
         ts = ts.replace(tzinfo=datetime.timezone.utc)
         if ts <= week_ago:
             base = row
+            full_week = True
     if base is None:
         base = rows[0]
-    return latest["coverage_recomputed"] - base["coverage_recomputed"], base["fetched_utc"]
+    return latest["coverage_recomputed"] - base["coverage_recomputed"], base["fetched_utc"], full_week
 
 
 def evaluate_alerts(rows):
@@ -163,7 +168,7 @@ def evaluate_alerts(rows):
             alerts.append(("WARNING", "coverage %.4fx is below the %.2fx watch level" % (cov, WARN_COVERAGE)))
     change = weekly_change(rows)
     if change is not None:
-        delta, since = change
+        delta, since, _full_week = change
         if delta <= -WARN_WEEKLY_DROP:
             alerts.append(("WARNING", "coverage fell %.4f points since %s" % (-delta, since)))
     return alerts

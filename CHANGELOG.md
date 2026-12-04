@@ -5,6 +5,12 @@ Format follows Keep a Changelog.
 
 ## [Unreleased]
 
+### Fixed
+- The coverage-change line no longer claims "7-day change" when the
+  history spans less than 7 days. It now reads "change since first
+  snapshot" until a snapshot at least 7 days old exists, in the HTML
+  report, the `history` command, and the README usage line.
+
 ### Added
 - Planned: independent on-chain verification of supply (Zano daemon
   `get_asset_info`) and reserve balance (published view-only tracking seed),

@@ -84,8 +84,11 @@ def render_report(rows):
         "<li><strong>%s</strong> - %s</li>" % (esc(d), esc(e)) for d, e in TIMELINE_EVENTS)
     week_html = ""
     if change is not None:
-        delta, since = change
-        week_html = "<p>7-day change: %+.4f coverage points (since %s).</p>" % (delta, esc(since))
+        delta, since, full_week = change
+        if full_week:
+            week_html = "<p>7-day change: %+.4f coverage points (since %s).</p>" % (delta, esc(since))
+        else:
+            week_html = "<p>Change since first snapshot: %+.4f coverage points (since %s).</p>" % (delta, esc(since))
     minted = esc(fmt_num(latest["minted"])) if latest.get("minted") is not None else "-"
     held = esc(fmt_num(latest["fusd_held"])) if latest.get("fusd_held") is not None else "-"
     return """<!DOCTYPE html>

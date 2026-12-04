@@ -2,7 +2,7 @@
 
 Commands:
   check        fetch the live dashboard and save a snapshot
-  history      show stored snapshots and the 7-day change
+  history      show stored snapshots and the coverage change
   alert        evaluate thresholds (exit 2 on CRITICAL)
   report       render a static HTML report
   cross-check  compare the dashboard ZANO price with CoinGecko and
@@ -49,7 +49,7 @@ def cmd_check(args):
 
 
 def cmd_history(args):
-    """Print stored snapshots, newest last, plus the 7-day change."""
+    """Print stored snapshots, newest last, plus the coverage change."""
     rows = load_history(_data_dir(args))
     if not rows:
         print("no snapshots yet - run `check` first")
@@ -64,8 +64,11 @@ def cmd_history(args):
             status_of(cov).split(" - ")[0]))
     change = weekly_change(load_history(_data_dir(args)))
     if change is not None:
-        delta, since = change
-        print("7-day change: %+.4f points (since %s)" % (delta, since))
+        delta, since, full_week = change
+        if full_week:
+            print("7-day change: %+.4f points (since %s)" % (delta, since))
+        else:
+            print("change since first snapshot: %+.4f points (since %s)" % (delta, since))
     return 0
 
 
