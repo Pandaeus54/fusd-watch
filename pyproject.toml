@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fusd-watch"
+version = "0.1.0"
+description = "Live monitor for Freedom Dollar (fUSD) collateral coverage on the Zano blockchain"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Valkyra54/fusd-watch"
+Source = "https://github.com/Valkyra54/fusd-watch"
+
+[project.scripts]
+fusd-watch = "fusd_watch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

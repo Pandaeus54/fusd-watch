@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fUSD Watch - Freedom Dollar coverage report</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2em auto; padding: 0 1em; color: #222; }
+h1 { font-size: 1.6em; } h2 { font-size: 1.2em; margin-top: 1.5em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+.alert { padding: 0.5em 0.8em; border-left: 4px solid #888; background: #f5f5f5; }
+.alert.warning { border-color: #b58900; background: #fff8e1; }
+.alert.critical { border-color: #b3261e; background: #fdecea; }
+.alert.ok { border-color: #2e7d32; background: #e8f5e9; }
+.big { font-size: 2em; font-weight: bold; }
+.muted { color: #555; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>fUSD Watch - Freedom Dollar coverage report</h1>
+<p class="muted">Community monitoring tool. Not affiliated with Freedom Dollar or Zano.
+Data source: freedomdollar.com dashboard (public). Report generated 2026-12-04T09:59:52Z from 5 snapshot(s).</p>
+<h2>Latest snapshot (2026-12-04T09:59:41Z)</h2>
+<p><span class="big">0.7419x</span> coverage ratio (recomputed) - CRITICAL - reserves below circulating fUSD</p>
+<p>Dashboard displays 0.74x. Break-even ZANO price (coverage = 1.00x): $3.53.
+Public reserves: $4,148,561.29 (1,584,629.98 ZANO x $2.62). Circulating fUSD: 5,592,014.00. Minted: 12,000,000.00. fUSD held in reserve wallet: 6,407,986.00.</p>
+<p class="alert critical">CRITICAL: coverage 0.7419x is below 1.00x (reserves below circulating fUSD)</p>
+<p>7-day change: -0.0071 coverage points (since 2026-12-04T09:53:21Z).</p>
+<h2>Coverage trend</h2>
+<svg width="760" height="220" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="35.1" x2="750" y2="35.1" stroke="#888" stroke-dasharray="4 3"/><text x="42" y="31.1" font-size="10" fill="#888">coverage 1.00x</text><polyline points="40.0,161.3 193.0,161.3 346.0,161.3 499.0,162.0 652.0,164.9" fill="none" stroke="#b3541e" stroke-width="2"/><circle cx="40.0" cy="161.3" r="3" fill="#b3541e"/><circle cx="193.0" cy="161.3" r="3" fill="#b3541e"/><circle cx="346.0" cy="161.3" r="3" fill="#b3541e"/><circle cx="499.0" cy="162.0" r="3" fill="#b3541e"/><circle cx="652.0" cy="164.9" r="3" fill="#b3541e"/><text x="40.0" y="153.3" font-size="10" fill="#555">0.75</text><text x="193.0" y="153.3" font-size="10" fill="#555">0.75</text><text x="346.0" y="153.3" font-size="10" fill="#555">0.75</text><text x="499.0" y="154.0" font-size="10" fill="#555">0.75</text><text x="652.0" y="156.9" font-size="10" fill="#555">0.74</text><text x="40" y="216" font-size="10" fill="#555">2026-12-04</text><text x="750" y="216" font-size="10" fill="#555" text-anchor="end">2026-12-04</text></svg>
+<h2>History</h2>
+<table>
+<tr><th>Fetched (UTC)</th><th>Coverage</th><th>Reserves USD</th><th>Reserves ZANO</th>
+<th>ZANO price</th><th>Circulating fUSD</th></tr>
+<tr><td>2026-12-04T09:59:41Z</td><td>0.7419x</td><td>$4,148,561.29</td><td>1,584,629.98</td><td>$2.62</td><td>5,592,014.00</td></tr><tr><td>2026-12-04T09:58:30Z</td><td>0.7475x</td><td>$4,180,248.61</td><td>1,584,627.98</td><td>$2.64</td><td>5,592,014.00</td></tr><tr><td>2026-12-04T09:53:39Z</td><td>0.7490x</td><td>$4,188,171.75</td><td>1,584,627.98</td><td>$2.64</td><td>5,592,014.00</td></tr><tr><td>2026-12-04T09:53:27Z</td><td>0.7490x</td><td>$4,188,171.75</td><td>1,584,627.98</td><td>$2.64</td><td>5,592,014.00</td></tr><tr><td>2026-12-04T09:53:21Z</td><td>0.7490x</td><td>$4,188,171.75</td><td>1,584,627.98</td><td>$2.64</td><td>5,592,014.00</td></tr>
+</table>
+<h2>Timeline (official events)</h2>
+<ul><li><strong>2026-09-25</strong> - Gateway Addresses flaw found; illegal minting discovered</li><li><strong>2026-09-27</strong> - Emergency release v2.2.3.600 (HF7); chain resumed from block 3,833,000</li><li><strong>2026-10-01</strong> - Official fUSD incident write-up published</li><li><strong>2026-11-12</strong> - Zano Path Forward: Gateway re-implementation planned for Q1 2027</li><li><strong>2026-12-01</strong> - Zano Quest launched</li></ul>
+<h2>How the ratio is computed</h2>
+<p>coverage = (ZANO reserves x ZANO spot price) / circulating fUSD, where
+circulating fUSD = minted fUSD - fUSD held in the reserve wallet.
+Formula as published on the Zano forum. The tool recomputes the ratio from
+the raw fields and shows both the dashboard figure and its own recomputation.</p>
+<p class="muted">Notes: the dashboard numbers are self-reported by the Freedom Dollar
+project; no formal audit of fUSD exists (per the project FAQ). No protocol-published
+minimum collateral ratio exists, so the 1.10x warning and 1.00x critical levels are
+this tool operator's own watch levels, not protocol facts. The white paper says
+reserves "far exceed" circulation; the live dashboard has shown otherwise at times
+(for example 0.75x on 4 Dec 2026). Always check the live dashboard before quoting
+any figure. Nothing here is financial advice.</p>
+<p class="muted">fUSD asset ID (Zano): 86143388bd056a8f0bab669f78f14873fac8e2dd8d57898cdb725a2d5e2e4f8f. This is fUSD on Zano, not FUSD on Flow.</p>
+</body>
+</html>
